@@ -18,4 +18,4 @@ def luck(n, N=1_000_000, big=2, seed=1994):
 if __name__ == "__main__":
     for n in range(1, 6):
         h, g = luck(n)
-        print(f"{n} assumptions: total is a hit {h:.3f}, every assumption too {g:.3f}, share of hits {g/h:.3f}")
+        print(f"{n} assumption{'s' if n > 1 else ''}: total is a hit {h:.3f}, every assumption too {g:.3f}, share of hits {g/h:.3f}")

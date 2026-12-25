@@ -64,6 +64,5 @@ ALT = {
  "petfood": [("Spending per pet per year", T["petfood"] / f("petfood", 0), "dollars"), ("Spending per household per month", T["petfood"] / HH / 12, "dollars")],
 }
 if __name__ == "__main__":
-    from blocks import NO, num
-    for k in NO:
-        print(NO[k], k, "; ".join(f"{a}, {num(x, u, name=a)}" for a, x, u in ALT[k]))
+    for k, v in ALT.items():
+        print(k + ":", "; ".join(f"{a}, {x * 100:.3g}%" if not u else f"{a}, {x:,.0f} {u}" if x >= 1000 else f"{a}, {x:.3g} {u}" for a, x, u in v))
