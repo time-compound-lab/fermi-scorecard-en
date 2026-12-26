@@ -10,7 +10,7 @@ ROWS = [
 # 2) Any fixed number the assumptions are multiplied by (365 days, for example; otherwise 1)
 CONST = 1
 # 3) The actual total
-TOTAL = 8_870_000_000
+TOTAL = 8_716_065_103
 
 mine = middle = CONST
 product, total_miss, width2 = 1, 1, 0

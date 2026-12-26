@@ -30,7 +30,7 @@ ALT = {
  "egg": [("Eggs per person per week", f("egg", 1) * 7, "eggs"), ("Dozens per household per year", T["egg"] / HH / 12, "dozen")],
  "beef": [("Beef per person per day", 59.2 / 365 * 16, "oz"), ("Beef per household per year", T["beef"] / HH, "pounds")],
  "noodle": [("Servings per person per year", T["noodle"] / POP, "servings"), ("Servings per household per month", T["noodle"] / HH / 12, "servings")],
- "banana": [("Pounds per person per year", T["banana"] / POP, "pounds"), ("Bananas per household per week", T["banana"] / f("banana", 2) / HH / 52, "bananas")],
+ "banana": [("Pounds imported per person per year", T["banana"] / POP, "pounds"), ("Bananas per household per week", T["banana"] / f("banana", 2) / HH / 52, "bananas")],
  "water": [("Gallons per household of 2.5 people per day", 82 * 2.5, "gallons"), ("Gallons per person per year", 82 * 365, "gallons")],
  "newcar": [("People per new vehicle", POP / T["newcar"], "people"), ("Vehicles in use ÷ vehicles sold", CARS / T["newcar"], "years")],
  "tire": [("Tires per vehicle per year", T["tire"] / CARS, "tires"), ("People per tire", POP / T["tire"], "people")],

@@ -49,7 +49,7 @@ a("heater", 9_280_301, "ahri", "home water heaters with a tank, gas and electric
 a("house", 1_355_800, "nrc", "privately owned homes, apartments included, on which construction started in 2025; mobile homes are not counted", [
     (148_380_000, "s", "hvs", "occupied and vacant, July to September 2025"), (1 / .0031, "c", "nahb", "3.1 homes in 1,000 are lost in a year, and 1 ÷ 0.0031 = 323")],
   "The formula counts only homes that replace lost ones. Most new homes are added to the total",
-  [("The source of the loss rate itself says that a 300-year life is not realistic. It is what the rate implies, not a life anyone has observed", "nahb"), ("From summer 2025 to summer 2026 the number of homes grew by 1.43 million", "hvs")])
+  [("The source of the loss rate itself says that a 300-year life is not realistic. It is what the rate implies, not a life anyone has observed", "nahb"), ("The loss rate and the count of homes include mobile homes, which the total leaves out", "nahb hvs"), ("From summer 2025 to summer 2026 the number of homes grew by 1.43 million", "hvs")])
 a("power", 1_519_151_000_000, "epm", "electricity sold to homes in 2025; power from a home's own solar panels is not counted", [
     HH, (874, "c", "e861m", "the total ÷ 144.8 million customer accounts ÷ 12 months")],
   "There are more accounts than households, because vacant and second homes have meters too")
@@ -150,10 +150,10 @@ a("corn", 90_900_000, "wasde_corn", "acres of corn harvested for grain, 2025 cro
     (16_964_000_000, "s", "wasde_corn", "2025 crop"), (186.5, "s", "wasde_corn", "per harvested acre")], "",
   [("Another 7.8 million acres were planted with corn but not harvested for grain", "wasde_corn"), ("The 2024 crop was 14.9 billion bushels", "wasde_corn")])
 
-a("boxoffice", 8_870_000_000, "screendaily", "tickets sold at theaters in the U.S. and Canada in 2025; popcorn is not counted, and no U.S.-only total was found", [
-    (37_731, "s", "wis", "U.S. and Canada, 2025"), (728_767_983 / 37_731 / 365, "c", "numbers wis", "729 million tickets ÷ screens ÷ 365 days"), (11.96, "s", "numbers", "average over all tickets, 2025")],
-  "The total and the ticket count come from two trackers that do not quite agree",
-  [("Ticket counts for 2025 range from 651 million to 780 million, depending on who counts", "ppc particle"), ("In 2019 the count was 1.23 billion", "numbers"), ("The U.S. alone had 38,400 screens at the end of 2023", "nato")])
+a("boxoffice", 8_716_065_103, "numbers", "tickets sold at theaters in the U.S. and Canada in 2025; popcorn is not counted, and no U.S.-only total was found", [
+    (37_731, "s", "wis", "U.S. and Canada, 2025"), (728_767_983 / 37_731 / 365, "c", "numbers wis", "729 million tickets ÷ screens ÷ 365 days. The Numbers gets its ticket count by dividing sales by its average price, so the three figures are sure to match the total"), (11.96, "s", "numbers", "average over all tickets, 2025")],
+  "",
+  [("Other trackers have other totals for 2025. A projection by Comscore at the end of the year was $8.87 billion", "screendaily"), ("Ticket counts for 2025 range from 651 million to 780 million, depending on who counts", "ppc particle"), ("In 2019 the count was 1.23 billion", "numbers"), ("The U.S. alone had 38,400 screens at the end of 2023", "nato")])
 a("mlb", 71_752_722, "score", "tickets sold for the 2026 regular season, all 30 teams, the one in Toronto included", [
     (2430, "s", "wikimlb", "30 teams × 162 games ÷ 2"), (29_589, "s", "score", "average per game, 2026")], "", [("Teams report tickets sold, not people who came through the gate", "mpr")])
 a("superior", 2_900, "epa_lakes", "water in the whole lake, the Canadian part included, measured at low water", [
@@ -201,7 +201,7 @@ def BENCH(BY, P):
      ("People and homes", [("Population", P, "people"), ("Adults", ADULT[0], "people"), ("Households", HH[0], "households"), ("People per household", 2.5, "people"), ("People in one year of age", act("marriage", 0), "people"),
         ("Homes, vacant ones included", act("house", 0), "homes"), ("Births in a year", act("twins", 0), "babies"), ("Deaths in a year", tot("death"), "people"), ("Marriages in a year", tot("marriage"), "marriages"), ("Life expectancy", 79.3, "years")]),
      ("One person's share", [("Electricity per home account per month", act("power", 1), "kWh"), ("Water per person per day", 82, "gallons"), ("Trash per person per day", 4.9, "pounds"), ("Eggs per person per year", 263.8, "eggs"),
-        ("Beef per person per year", 59.2, "pounds"), ("Coffee beans per person per year", tot("coffee") / P, "pounds"), ("Bananas per person per year", 26.7, "pounds"), ("Mail per person per year", tot("mail") / P, "pieces"), ("Packages per person per year", tot("parcel") / P, "packages")]),
+        ("Beef per person per year", 59.2, "pounds"), ("Coffee beans per person per year", tot("coffee") / P, "pounds"), ("Bananas available to eat, per person per year", 26.7, "pounds"), ("Mail per person per year", tot("mail") / P, "pieces"), ("Packages per person per year", tot("parcel") / P, "packages")]),
      ("Cars and roads", [("Cars and light trucks", CARS[0], "vehicles"), ("Miles per vehicle per year", 10_787, "miles"), ("Gallons per vehicle per year", 460, "gallons"), ("Miles of road", ROAD[0], "miles"), ("Gas stations", tot("gs"), "stations"),
         ("Traffic signals", tot("signal"), "signals"), ("Highway bridges", tot("bridge"), "bridges"), ("Miles of railroad", 134_000, "miles"), ("New vehicles sold in a year", tot("newcar"), "vehicles")]),
      ("Schools and work", [("Public school students", PUPIL[0], "students"), ("Public schools", tot("school"), "schools"), ("Students per public school", 512, "students"), ("High schools", 19_952, "schools"), ("College students", tot("college"), "students"),
@@ -232,7 +232,7 @@ ROUGH = {
  "Eggs per person per year": 260,
  "Beef per person per year": 60,
  "Coffee beans per person per year": 9.4,
- "Bananas per person per year": 27,
+ "Bananas available to eat, per person per year": 27,
  "Mail per person per year": 300,
  "Packages per person per year": 70,
  "Cars and light trucks": 270_000_000,
