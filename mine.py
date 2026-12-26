@@ -16,7 +16,7 @@ mine = middle = CONST
 product, total_miss, width2 = 1, 1, 0
 for name, v, lo, hi, real, sign in ROWS:
     push = (v / real) ** sign
-    print(f"{name}: push {push:.2f}, {'in' if lo <= real <= hi else 'out of'} range")
+    print(f"{name}: push {push + 1e-9:.2f}, {'in' if lo <= real <= hi else 'out of'} range")
     mine *= v ** sign
     middle *= math.sqrt(lo * hi) ** sign
     product *= push

@@ -88,18 +88,20 @@ a("twins", 109_195, "births", "live births in twin deliveries in 2024, counted a
     (3_628_934, "s", "births", "2024"), (.0301, "s", "births", "30.1 per 1,000 births")], "",
   [("There were 135,336 twin babies in 2014", "estat")])
 
-a("college", 19_400_000, "nsc", "students enrolled after high school in fall 2025: 16.2 million undergraduate and 3.2 million graduate", [
-    (4_515_570, "s", "census_age", "July 1, 2025"), (.653, "s", "bls_college", "of 2025 high school graduates; not of all 18-year-olds"), (R, "r", "", "people who start college later in life end up here too")], "",
-  [("Among people who finished a degree in 2014–15, the average time enrolled was 5.1 years for a bachelor's and 3.3 for an associate degree", "nsc_time")])
+# The formula multiplies by ALL 18-year-olds, so the share must have all of them on the bottom (2026-12-26 reader review)
+a("college", 19_400_000, "nsc", "undergraduate and graduate students of every age, enrolled in fall 2025", [
+    (4_515_570, "s", "census_age", "July 1, 2025"), (3_222_000 * .628 / 4_447_882, "c", "nces_immediate census_age", "of all 18-year-olds in 2024: 3.22 million people finished high school that year, 62.8% of them were in college in October, and there were 4.45 million 18-year-olds"), (R, "r", "", "people who start college later in life end up here too")], "",
+  [("The total is 16.2 million undergraduate and 3.2 million graduate students", "nsc"), ("Of people who finished high school in 2025, 65.3% were in college that December. That is a share of graduates, not of all 18-year-olds", "bls_college"),
+   ("Among people who finished a degree in 2014–15, the average time enrolled was 5.1 years for a bachelor's and 3.3 for an associate degree", "nsc_time")])
 a("doctor", 1_044_078, "aamc", "active M.D.s and D.O.s in 2025; residents still in training are not counted", [
     (38_354, "s", "nrmp", "first-year residency positions filled in 2026"), (R, "r", "", "shorter than a real career, because fewer doctors started each year in the past")], "",
-  [("Half of doctors had stopped seeing patients by age 65 (2010 to 2014)", "retire"), ("U.S. schools gave 8,314 M.D. degrees in 1969–70 and 20,265 in 2020–21", "nces_law")])
+  [("Doctors who stopped seeing patients from 2010 to 2014 did so at a median age of 65.1", "retire"), ("U.S. schools gave 8,314 M.D. degrees in 1969–70 and 20,265 in 2020–21", "nces_law")])
 a("lawyer", 1_374_720, "aba25", "active lawyers in 2025, including people with a license who do not practice", [
     (36_340, "s", "accesslex", "law degrees awarded in 2025"), (R, "r", "", "")], "",
   [("Law degrees rose from 14,916 in 1969–70 to 35,647 in 1979–80 and 46,811 in 2012–13, then fell to 34,194 in 2019–20", "nces_law")])
 a("school", 99_073, "ccd3", "public elementary and secondary schools open in 2024–25, charter schools included", [
     PUPIL, (512, "s", "nces_size", "2021–22")], "The average is from three years earlier, when enrollment was a little different",
-  [("Regular elementary schools averaged 438 students in 2024–25, middle schools 561, and high schools 825. There were 51,463 elementary and 17,640 high schools", "ccd4")])
+  [("The student count includes about 1.5 million prekindergartners. Kindergarten through 12th grade alone is about 47.9 million", "nces_enroll"), ("Regular elementary schools averaged 438 students in 2024–25, middle schools 561, and high schools 825. There were 51,463 elementary and 17,640 high schools", "ccd4")])
 a("lunch", 4_870_835_156, "fns_sum", "lunches served under the National School Lunch Program in fiscal 2025, private schools and U.S. territories included", [
     PUPIL, (29_988_459 / 49_387_403, "c", "fns_part nces_enroll", "30.0 million students taking part"), (180, "s", "sass", "2007–08, the newest national average found")],
   "The count of students taking part is adjusted for absences, so on a given day fewer are there to eat")
@@ -162,13 +164,14 @@ a("rain", 1_430, "usgs", "rain and melted snow in an average year on the 48 stat
   "The published total uses a round 30 inches",
   [("The average for the whole 20th century was 29.92 inches", "ncei25")])
 a("hotel", 1_300_000_000, "ahla", "nights sold in U.S. hotels in a year, one room for one night counting as one; the trade group rounds the figure", [
-    (5_700_000, "s", "ahla", ""), (.623, "s", "costar", "2025")])
+    (5_700_000, "s", "ahla", ""), (.623, "s", "costar", "2025")], "",
+  [("The trade group's page calls them \"guest nights.\" Rooms × 365 days × share filled also comes to 1.3 billion, so they are taken here as room-nights", "ahla costar")])
 a("inbound", 139_609_000_000, "ntto", "goods and services that foreign travelers bought in the U.S. in 2025; airfare, tuition, and medical care are not counted", [
     (68_290_000, "s", "ffacts", "stays of at least one night, 2025"), (816 / 68.29, "c", "siat fam caland mxland ffacts", "about 816 million nights; visitors by land are from 2024"), (96.9e9 / 816e6, "c", "siat fam caland mxland", "what travelers told surveys they spent, $96.9 billion")],
   "Travelers' own answers add up to $96.9 billion. The government's trade accounts say $139.6 billion",
   [("The headline figure, $248.8 billion, also counts airfare, tuition, medical care, and the spending of short-term workers", "ntto"), ("Overseas visitors alone stayed 16.9 nights and spent $1,829 each", "siat")])
 a("broadway", 1_910_903_835, "bl", "ticket sales for all Broadway shows in New York, the 52 weeks from May 26, 2025, to May 24, 2026; touring shows are not counted", [
-    (1703 / 52, "c", "bl", "1,703 weeks played, all shows together, ÷ 52"), (13_416 / 1703 * 52, "c", "bl", "7.88 performances a week"), (14_577_322 / 13_416, "c", "bl", "14.6 million tickets ÷ 13,416 performances"), (131.09, "s", "bww", "")], "",
+    (1703 / 52, "c", "bl", "1,703 weeks played, all shows together, ÷ 52"), (13_416 / 1703 * 52, "c", "bl", "7.88 performances a week"), (14_577_322 / 13_416, "c", "bl", "attendance of 14.6 million ÷ 13,416 performances"), (131.09, "s", "bww", "")], "",
   [("90.8% of available seats were filled", "bl")])
 a("air", 841_401_129, "btsp", "passengers on scheduled flights within the U.S. in 2025; someone who changes planes counts twice", [
     (8_335_263 / 365, "c", "btsf", "8.34 million flights"), (1_066_506_009 / 8_335_263, "c", "t100", "seats flown ÷ flights"), (.817, "s", "btsl", "weighted by miles flown")],
@@ -208,3 +211,65 @@ def BENCH(BY, P):
      ("Shares", [("Adults who smoke", .0918, ""), ("Households with a dog", .426, ""), ("People 16 and over who give blood in a year", act("blood", 1), ""), ("Students who take the school lunch", act("lunch", 1), ""), ("Fires that are in homes", act("fire", 2), ""), ("Babies who are twins", .0301, "")]),
      ("Land and water", [("Lower 48 states, land", act("rain", 0), "sq mi"), ("Urban land", act("mailbox", 0), "sq mi"), ("Corn land", tot("corn"), "acres"), ("Rain and snow in a year", 31.3, "inches"), ("Lake Superior, water", 2_900, "cubic miles")]),
     ]
+
+
+# Appendix A, "Roughly": chosen by hand to be easy to multiply in your head and to agree with the text (2026-12-26 reader review:
+# rounding every figure to one digit made the population and the adults both 300 million). appendix.py stops if one is more than 7% off.
+ROUGH = {
+ "Population": 340_000_000,
+ "Adults": 270_000_000,
+ "Households": 135_000_000,
+ "People per household": 2.5,
+ "People in one year of age": 4_500_000,
+ "Homes, vacant ones included": 150_000_000,
+ "Births in a year": 3_600_000,
+ "Deaths in a year": 3_000_000,
+ "Marriages in a year": 2_100_000,
+ "Life expectancy": 80,
+ "Electricity per home account per month": 900,
+ "Water per person per day": 80,
+ "Trash per person per day": 5,
+ "Eggs per person per year": 260,
+ "Beef per person per year": 60,
+ "Coffee beans per person per year": 9.4,
+ "Bananas per person per year": 27,
+ "Mail per person per year": 300,
+ "Packages per person per year": 70,
+ "Cars and light trucks": 270_000_000,
+ "Miles per vehicle per year": 11_000,
+ "Gallons per vehicle per year": 450,
+ "Miles of road": 4_200_000,
+ "Gas stations": 150_000,
+ "Traffic signals": 330_000,
+ "Highway bridges": 620_000,
+ "Miles of railroad": 135_000,
+ "New vehicles sold in a year": 16_000_000,
+ "Public school students": 50_000_000,
+ "Public schools": 100_000,
+ "Students per public school": 500,
+ "High schools": 20_000,
+ "College students": 19_000_000,
+ "Doctors": 1_000_000,
+ "Lawyers": 1_400_000,
+ "Dentists": 200_000,
+ "Hospital beds": 900_000,
+ "Pharmacies": 56_000,
+ "Public library buildings": 17_000,
+ "Hotel rooms": 5_700_000,
+ "Hotel rooms filled": "6 in 10",
+ "Movie screens (with Canada)": 38_000,
+ "Golf courses": 16_000,
+ "Seats on a domestic flight": 130,
+ "Domestic flights per day": 23_000,
+ "Adults who smoke": "1 in 11",
+ "Households with a dog": "4 in 10",
+ "People 16 and over who give blood in a year": "1 in 40",
+ "Students who take the school lunch": "6 in 10",
+ "Fires that are in homes": "1 in 4",
+ "Babies who are twins": "3 in 100",
+ "Lower 48 states, land": 3_000_000,
+ "Urban land": 100_000,
+ "Corn land": 90_000_000,
+ "Rain and snow in a year": 30,
+ "Lake Superior, water": 2_900
+}

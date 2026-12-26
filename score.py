@@ -7,6 +7,8 @@ from actual import A, DROP
 L10 = lambda x: math.log10(x)
 gm = lambda xs: math.exp(sum(map(math.log, xs)) / len(xs))
 fold = lambda r: max(r, 1 / r)
+# Round halves up everywhere (0.875 -> 0.88, 186.5 -> 187). Python's format rounds them down or to even, so one figure could appear as two
+up = lambda v: v * (1 + 1e-9)
 
 
 def score(key):
@@ -56,9 +58,9 @@ ALL = [score(k) for k in ORDER]
 if __name__ == "__main__":
     print("used", len(ORDER), "| dropped", list(DROP), "| spare, not used", [k for k in Q if k not in ORDER and k not in DROP])
     for i, s in enumerate(ALL, 1):
-        print(f"{i:2d} {s['key']:9s} estimate {s['est']:.3g}  actual {s['total']:.4g}  {s['ratio']:.2f}x  gap {s['gap']:.2f}  "
+        print(f"{i:2d} {s['key']:9s} estimate {s['est']:.3g}  actual {s['total']:.4g}  {up(s['ratio']):.2f}x  gap {up(s['gap']):.2f}  "
               f"range {'hit' if s['hit'] else 'MISS'} ({s['lo']:.3g} to {s['hi']:.3g}) | " +
-              " ; ".join(f"{r['name']} {r['v']:g}/{r['act']:.4g} push {r['push']:.2f}{'' if r['hit'] else ' (out of range)'} {r['kind']}" for r in s["rows"]))
+              " ; ".join(f"{r['name']} {r['v']:g}/{r['act']:.4g} push {up(r['push']):.2f}{'' if r['hit'] else ' (out of range)'} {r['kind']}" for r in s["rows"]))
     F = [r for s in ALL for r in s["rows"]]
     print("totals: average miss", round(gm([s["fold"] for s in ALL]), 3), "| within 1.25x", sum(s["fold"] <= 1.25 for s in ALL), "| within 2x", sum(s["fold"] <= 2 for s in ALL), "| largest", max((round(s["fold"], 2), s["key"]) for s in ALL))
     for k in (0, 1):
