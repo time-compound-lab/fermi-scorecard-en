@@ -124,7 +124,7 @@ a("parcel", 23_100_000_000, "pb", "packages shipped in 2025 by all carriers, bus
 
 a("coffee", 3_208_708_141, "dcn_usda", "coffee of every kind used in the U.S., October 2025 to September 2026, as the weight of green beans before roasting", [
     POP, (507e6 / 341_784_857, "c", "dcn_nca pop", "507 million cups a day, drunk by adults, spread over everyone"), (R, "r", "", "in green beans, which weigh about a fifth more than the same beans roasted")], "",
-  [("One standard recipe uses 55 grams of grounds per liter of water, about a third of an ounce for a 6-ounce cup", "sca_ratio"), ("1 pound of roasted coffee counts as 1.19 pounds of green beans", "ico")])
+  [("One standard recipe uses 55 grams of grounds per liter of water, about a third of an ounce for a 6-ounce cup", "sca_ratio"), ("66% of adults had coffee the day before, which is about 52% of everyone, children included. Coffee drinkers reported 2.8 cups a day", "dcn_nca pop_age"), ("1 pound of roasted coffee counts as 1.19 pounds of green beans", "ico")])
 a("egg", 91_214_400_000, "wasde_egg", "hen's eggs produced in 2025, less those kept for hatching; exports and eggs used in processed food are included", [
     POP, (263.8 / 365, "c", "wasde_egg", "263.8 a year")], "Exports are in the total but not in what Americans ate")
 a("beef", 59.2 * 341_784_857, "wasde_beef pop", "beef sold for eating in 2025, weighed as it is in the store; what gets thrown away is included", [
